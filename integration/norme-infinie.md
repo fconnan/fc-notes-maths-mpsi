@@ -14,6 +14,8 @@ On définit la **norme infinie** (ou norme de la convergence uniforme) par :
 
 ### $$ \|f\|_\infty = \sup_{x \in X} |f(x)| $$
 
+$$ \|f\|_\infty = \sup_{x \in X} |f(x)| $$
+
 C’est le **plus petit majorant** des valeurs absolues de $f$.
 
 ### Remarques importantes
