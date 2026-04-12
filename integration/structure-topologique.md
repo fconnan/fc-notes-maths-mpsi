@@ -111,10 +111,10 @@ Voici le détail.
 ## 1. En pratique, les doublons ne servent à rien dans la réunion
 
 Quand on écrit « la réunion d’une famille de parties » :
-\[
+$$
 \bigcup_{i \in I} U_i
-\]
-si deux indices différents désignent la même partie (\(U_i = U_j\)), cela ne change pas la réunion. Un ensemble de parties (sans doublons) suffirait mathématiquement.
+$$
+si deux indices différents désignent la même partie ($U_i = U_j$), cela ne change pas la réunion. Un ensemble de parties (sans doublons) suffirait mathématiquement.
 
 Donc **ce n’est pas pour les doublons** qu’on utilise « famille ».
 
@@ -122,15 +122,15 @@ Donc **ce n’est pas pour les doublons** qu’on utilise « famille ».
 
 ## 2. La vraie raison : l’ensemble d’indices peut être plus gros que l’ensemble des parties
 
-Une famille \((U_i)_{i \in I}\) permet que \(I\) soit **n’importe quel ensemble**, même de taille gigantesque.  
+Une famille $(U_i)_{i \in I}$ permet que $I$ soit **n’importe quel ensemble**, même de taille gigantesque.  
 Un ensemble de parties est simplement une collection **sans structure d’indexation**.
 
 Mais en topologie, on a souvent besoin de **choisir** un ouvert pour chaque élément d’un ensemble d’indices donné à l’avance, même si les ouverts choisis se répètent.
 
 ### Exemple concret
-Soit \(I = \mathbb{R}\). Définissons pour chaque \(t \in \mathbb{R}\) l’ouvert \(U_t = ]t-1, t+1[\).  
-C’est une **famille** \((U_t)_{t \in \mathbb{R}}\).  
-L’ensemble des valeurs distinctes de cette famille est beaucoup plus petit (c’est l’ensemble de tous les intervalles de longueur 2). Mais l’indexation par \(\mathbb{R}\) est utile pour dire « pour chaque réel \(t\), je prends l’intervalle centré en \(t\) ».
+Soit $I = \mathbb{R}$. Définissons pour chaque $t \in \mathbb{R}$ l’ouvert $U_t = ]t-1, t+1[$.  
+C’est une **famille** $(U_t)_{t \in \mathbb{R}}$.  
+L’ensemble des valeurs distinctes de cette famille est beaucoup plus petit (c’est l’ensemble de tous les intervalles de longueur 2). Mais l’indexation par $\mathbb{R}$ est utile pour dire « pour chaque réel $t$, je prends l’intervalle centré en $t$ ».
 
 Si on n’utilisait qu’un **ensemble** d’ouverts, on perdrait l’information de **quel ouvert est associé à quel indice**. Or parfois, l’indice sert à autre chose qu’à distinguer les ouverts (par exemple, il peut être un paramètre dans une preuve par récurrence transfinie, ou un élément d’un espace topologique qu’on est en train de recouvrir).
 
@@ -144,19 +144,19 @@ Si on n’utilisait qu’un **ensemble** d’ouverts, on perdrait l’informatio
 - **Famille** = `list` (ou `array`) de sets, ou plus généralement un **dictionnaire** (tableau associatif) : des clés (les indices) vers des valeurs (les parties).  
   Exemple : `{ 0: {1,2}, 1: {3,4}, 2: {1,2} }` – les doublons sont permis, et l’ordre/identité des clés compte.
 
-En topologie, on n’a pas besoin de l’ordre, mais on a besoin de pouvoir dire : « soit \((U_i)_{i \in I}\) une famille d’ouverts » sans se demander si les \(U_i\) sont distincts ou non. L’important, c’est qu’il y a une **fonction** \(i \mapsto U_i\) définie sur \(I\).
+En topologie, on n’a pas besoin de l’ordre, mais on a besoin de pouvoir dire : « soit $(U_i)_{i \in I}$ une famille d’ouverts » sans se demander si les $U_i$ sont distincts ou non. L’important, c’est qu’il y a une **fonction** $i \mapsto U_i$ définie sur $I$.
 
 ---
 
 ## 4. La raison technique profonde : le langage de la théorie des ensembles
 
 En théorie des ensembles formelle (ZFC) :
-- Un **ensemble de parties** est un sous-ensemble de \(\mathcal{P}(X)\).
-- Une **famille** indexée par \(I\) est une **fonction** \(U : I \to \mathcal{P}(X)\).
+- Un **ensemble de parties** est un sous-ensemble de $\mathcal{P}(X)$.
+- Une **famille** indexée par $I$ est une **fonction** $U : I \to \mathcal{P}(X)$.
 
-Quand on dit « soit \((U_i)_{i \in I}\) une famille d’ouverts », on dit simplement : soit \(I\) un ensemble, et soit \(U\) une fonction de \(I\) dans l’ensemble des ouverts de \(X\).
+Quand on dit « soit $(U_i)_{i \in I}$ une famille d’ouverts », on dit simplement : soit $I$ un ensemble, et soit $U$ une fonction de $I$ dans l’ensemble des ouverts de $X$.
 
-Cette formulation est **plus générale** et plus **commode** pour les constructions où l’ensemble d’indices est imposé par ailleurs (par exemple, un recouvrement d’un compact : pour chaque point \(x\), on choisit un ouvert \(U_x\) contenant \(x\)).
+Cette formulation est **plus générale** et plus **commode** pour les constructions où l’ensemble d’indices est imposé par ailleurs (par exemple, un recouvrement d’un compact : pour chaque point $x$, on choisit un ouvert $U_x$ contenant $x$).
 
 Avec un ensemble d’ouverts, on ne peut pas « choisir un ouvert par point » de manière explicite sans introduire une fonction de toute façon. La famille est exactement cette fonction.
 
@@ -164,10 +164,10 @@ Avec un ensemble d’ouverts, on ne peut pas « choisir un ouvert par point » d
 
 ## 5. Mais alors, pourquoi ne pas dire simplement « fonction » ?
 
-On pourrait. En fait, \((U_i)_{i \in I}\) est exactement une fonction \(i \mapsto U_i\).  
-Mais la notation « famille » est plus légère et plus visuelle pour les réunions et les intersections indexées : \(\bigcup_{i \in I} U_i\).
+On pourrait. En fait, $(U_i)_{i \in I}$ est exactement une fonction $i \mapsto U_i$.  
+Mais la notation « famille » est plus légère et plus visuelle pour les réunions et les intersections indexées : $\bigcup_{i \in I} U_i$.
 
-De plus, en topologie, on manipule souvent des familles **non nécessairement injectives** (des répétitions) parce qu’on ne veut pas perdre de temps à éliminer les doublons. Cela n’apporte rien de les supprimer, et cela compliquerait les énoncés (il faudrait dire « soit \(A\) un ensemble d’ouverts, puis considérer la famille obtenue en prenant chaque ouvert de \(A\) une fois » – inutile).
+De plus, en topologie, on manipule souvent des familles **non nécessairement injectives** (des répétitions) parce qu’on ne veut pas perdre de temps à éliminer les doublons. Cela n’apporte rien de les supprimer, et cela compliquerait les énoncés (il faudrait dire « soit $A$ un ensemble d’ouverts, puis considérer la famille obtenue en prenant chaque ouvert de $A$ une fois » – inutile).
 
 ---
 
@@ -178,7 +178,7 @@ De plus, en topologie, on manipule souvent des familles **non nécessairement in
 | Doublons autorisés | Non | Oui |
 | Indexation explicite | Non (juste appartenance) | Oui (chaque élément a un indice) |
 | Utile pour paramétrer par un ensemble imposé | Non | Oui |
-| Notation \(\bigcup_{i \in I} U_i\) | Possible mais sans \(i\) | Naturelle |
-| En théorie des ensembles, c’est… | Un sous-ensemble de \(\mathcal{P}(X)\) | Une fonction \(I \to \mathcal{P}(X)\) |
+| Notation $\bigcup_{i \in I} U_i$ | Possible mais sans $i$ | Naturelle |
+| En théorie des ensembles, c’est… | Un sous-ensemble de $\mathcal{P}(X)$ | Une fonction $I \to \mathcal{P}(X)$ |
 
-**Conclusion** : Ce n’est pas parce qu’on a besoin des doublons, mais parce qu’on a besoin **d’indexer** par un ensemble \(I\) quelconque. Les doublons sont une conséquence accidentelle de cette liberté d’indexation. On pourrait les interdire (en exigeant que la fonction soit injective), mais ce serait une contrainte inutile qui compliquerait les preuves.
+**Conclusion** : Ce n’est pas parce qu’on a besoin des doublons, mais parce qu’on a besoin **d’indexer** par un ensemble $I$ quelconque. Les doublons sont une conséquence accidentelle de cette liberté d’indexation. On pourrait les interdire (en exigeant que la fonction soit injective), mais ce serait une contrainte inutile qui compliquerait les preuves.

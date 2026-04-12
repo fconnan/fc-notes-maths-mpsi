@@ -7,9 +7,9 @@ Voici une synthèse adaptée à ton niveau **MPSI** (avec un premier aperçu de 
 En analyse, on veut souvent remplacer une fonction « compliquée » (continue, par morceaux, etc.) par une fonction « simple » (polynôme, polynôme trigonométrique) avec une erreur aussi petite qu’on veut, **uniformément** sur un intervalle.
 
 La **convergence uniforme** sur $[a,b]$ signifie :
-\[
+$$
 \sup_{x\in[a,b]} |f(x)-P_n(x)| \to 0
-\]
+$$
 quand $n\to\infty$.
 
 ---
@@ -25,9 +25,9 @@ Ce théorème est fondamental car :
 
 **Idée de preuve (pour la culture)** :  
 On peut utiliser les **polynômes de Bernstein** :
-\[
+$$
 B_n(f)(x) = \sum_{k=0}^n f\left(\frac{k}{n}\right) \binom{n}{k} x^k (1-x)^{n-k}
-\]
+$$
 pour $[0,1]$ (on s’y ramène par changement de variable). On montre $B_n(f) \to f$ uniformément.
 
 **Limite** : La convergence est parfois lente (beaucoup de termes nécessaires).

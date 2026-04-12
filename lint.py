@@ -13,10 +13,10 @@ class Main:
 
     def run(self):
         for path in self.root.rglob("*.md"):
-            print(path)
             text = path.read_text(encoding="utf-8")
             new_text = self.update_latex_parentheses(text)
             if new_text != text:
-                path.write_text(new_text)
+                print(f"Update {path}")
+                path.write_text(new_text, encoding="utf-8")
 
 Main().run()
